@@ -1,39 +1,301 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>Sistema Experto Antiphishing</title>
-        <meta name="description" content="">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="">
-    </head>
-    <body>
-        <h2>Análisis de Correo Sospechoso</h2>
-        <form action="/home" method="post">
-            <label for="remitente">Remitente:</label><br>
-            <input type="text" id="remitente" name="remitente" required><br><br>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishGuard IA – Sistema Experto Antiphishing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}" />
+</head>
+<body>
 
-            <label for="asunto">Asunto:</label><br>
-            <input type="text" id="asunto" name="asunto" required><br><br>
+<nav class="navegacion">
+  <a class="marca-nav" href="#">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo PhishGuard IA" />
+    <span>Phish<em>Guard</em> <small class="etiqueta-ia">IA</small></span>
+  </a>
+  <ul class="enlaces-nav">
+    <li><a href="#acerca-de">Descripción</a></li>
+    <li><a href="#funcionamiento">Funcionamiento</a></li>
+    <li><a href="#analizar">Analizar</a></li>
+    <li><a href="#seccion-autores">Autores</a></li>
+    <li><a href="#seccion-etica">Ética</a></li>
+  </ul>
+  <a class="llamado-accion" href="#analizar">Analizar correo</a>
+</nav>
 
-            <label for="contenido">Contenido del correo:</label><br>
-            <textarea id="contenido" name="contenido" rows="8" cols="60" required></textarea><br><br>
+<section class="portada">
+  <div class="contenido-portada">
+    <div class="insignia-portada">
+      <span class="punto"></span>
+      Sistema activo · Detección en tiempo real
+    </div>
 
-            <input type="submit" value="Analizar">
-        </form>
+    <h1>Detección inteligente de<br/><span>phishing corporativo</span></h1>
+    <p>
+      Un sistema experto basado en IA generativa (Google Gemini) que analiza, clasifica
+      y contiene amenazas de phishing antes de que alcancen a los empleados.
+    </p>
 
-        {% if resultado %}
-        <hr>
-        <h3>Resultado del Análisis</h3>
-        <pre>{{ resultado }}</pre>
-        <p><strong>Reporte PDF generado:</strong> {{ ruta_pdf }}</p>
-        {% endif %}
+    <div class="acciones-portada">
+      <a href="#analizar" class="btn-principal">Analizar un correo</a>
+    </div>
+  </div>
 
-        {% if error %}
-        <hr>
-        <h3>Error</h3>
-        <p style="color:red;">{{ error }}</p>
-        {% endif %}
-    </body>
+  <div class="contenedor-logo-portada">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="PhishGuard IA Visual" class="logo-portada" />
+  </div>
+</section>
+
+<div class="barra-estadisticas">
+  <div class="estadistica">
+    <div class="valor-estadistica">38M+</div>
+    <div class="etiqueta-estadistica">ataques en 2024</div>
+  </div>
+  <div class="estadistica">
+    <div class="valor-estadistica">$4.88M</div>
+    <div class="etiqueta-estadistica">costo promedio por brecha</div>
+  </div>
+  <div class="estadistica">
+    <div class="valor-estadistica">82.6%</div>
+    <div class="etiqueta-estadistica">correos phishing usan IA</div>
+  </div>
+  <div class="estadistica">
+    <div class="valor-estadistica">&lt;5 seg</div>
+    <div class="etiqueta-estadistica">tiempo de respuesta objetivo</div>
+  </div>
+  <div class="estadistica">
+    <div class="valor-estadistica">≥95%</div>
+    <div class="etiqueta-estadistica">tasa de detección objetivo</div>
+  </div>
+</div>
+
+<section class="acerca-de" id="acerca-de">
+  <div class="cuadricula-acerca">
+    <div class="texto-acerca">
+      <div class="etiqueta">Descripción del sistema</div>
+      <h2>¿Qué es PhishGuard IA?</h2>
+      <p>
+        PhishGuard IA es un sistema experto basado en inteligencia artificial generativa
+        diseñado para detectar, clasificar y mitigar ataques de phishing en entornos
+        corporativos, operando en tiempo real sobre los flujos de correo electrónico
+        de la organización.
+      </p>
+      <p>
+        El sistema combina el poder semántico de <strong>Google Gemini</strong> con
+        módulos de análisis heurístico, inspección de URLs, validación de metadatos
+        y respuesta automatizada, cerrando la ventana de exposición que los atacantes
+        explotan antes de que el usuario interactúe con el contenido malicioso.
+      </p>
+      <p>
+        A diferencia de las soluciones basadas en firmas, PhishGuard IA aprende
+        continuamente de falsos positivos y negativos, adaptándose a las técnicas
+        emergentes de phishing generado por IA adversarial.
+      </p>
+    </div>
+
+    <div class="destacados-acerca">
+      <div class="tarjeta-destacada">
+        <h4>Análisis semántico profundo</h4>
+        <p>Comprende el contexto real del mensaje, no solo palabras clave. Detecta urgencia fabricada, suplantación de identidad y manipulación emocional.</p>
+      </div>
+      <div class="tarjeta-destacada">
+        <h4>Contención automatizada</h4>
+        <p>Aísla correos sospechosos en cuarentena en menos de 5 segundos desde la detección, antes de que el empleado pueda interactuar.</p>
+      </div>
+      <div class="tarjeta-destacada">
+        <h4>Dashboard centralizado</h4>
+        <p>Visualización en tiempo real de amenazas, tendencias, vectores de ataque y métricas clave para los equipos SOC.</p>
+      </div>
+      <div class="tarjeta-destacada">
+        <h4>Aprendizaje continuo</h4>
+        <p>El modelo mejora con cada clasificación corregida, reduciendo falsos positivos y adaptándose a campañas de phishing nuevas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="funcionamiento" id="funcionamiento">
+  <div class="etiqueta">Funcionamiento</div>
+  <h2>De la recepción al reporte en segundos</h2>
+  <p class="subtitulo-seccion centrado">El sistema opera en un ciclo continuo de cinco etapas que cubre desde la llegada del correo hasta la retroalimentación al modelo.</p>
+
+  <div class="pasos">
+    <div class="paso">
+      <div class="numero-paso">1</div>
+      <h3>Ingesta</h3>
+      <p>El correo entrante es capturado por el conector SMTP/API antes de ser entregado al buzón del empleado.</p>
+    </div>
+    <div class="paso">
+      <div class="numero-paso">2</div>
+      <h3>Extracción</h3>
+      <p>Se extraen variables clave: cuerpo del texto, URLs, metadatos SMTP, adjuntos y datos del remitente.</p>
+    </div>
+    <div class="paso">
+      <div class="numero-paso">3</div>
+      <h3>Análisis IA</h3>
+      <p>Google Gemini analiza semánticamente el contenido y asigna una puntuación de amenaza multinivel.</p>
+    </div>
+    <div class="paso">
+      <div class="numero-paso">4</div>
+      <h3>Decisión</h3>
+      <p>El motor de reglas combina el score de IA con heurísticas para decidir: entregar, alertar o cuarentenar.</p>
+    </div>
+    <div class="paso">
+      <div class="numero-paso">5</div>
+      <h3>Aprendizaje</h3>
+      <p>Las correcciones del analista retroalimentan el modelo, mejorando la precisión de forma continua.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Sección Analizar ───────────────────────────────────────── -->
+<section class="seccion-analizar" id="analizar">
+  <div class="contenido-analizar">
+    <div class="etiqueta etiqueta-oscura">Análisis en tiempo real</div>
+    <h2>Analiza un correo sospechoso</h2>
+    <p class="subtitulo-seccion">
+      Ingresa los datos del correo electrónico y PhishGuard IA evaluará su contenido
+      con Google Gemini para determinar si se trata de un intento de phishing.
+    </p>
+
+    <form class="formulario-analisis" action="/home" method="post">
+      <div class="fila-campos">
+        <div class="grupo-campo">
+          <label for="remitente">Remitente</label>
+          <input
+            type="text"
+            id="remitente"
+            name="remitente"
+            placeholder="ej. soporte@banco-falso.com"
+            required
+            value="{{ request.form.get('remitente', '') }}"
+          />
+        </div>
+        <div class="grupo-campo">
+          <label for="asunto">Asunto</label>
+          <input
+            type="text"
+            id="asunto"
+            name="asunto"
+            placeholder="ej. Verificación urgente de cuenta"
+            required
+            value="{{ request.form.get('asunto', '') }}"
+          />
+        </div>
+      </div>
+
+      <div class="grupo-campo">
+        <label for="contenido">Contenido del correo</label>
+        <textarea
+          id="contenido"
+          name="contenido"
+          rows="9"
+          placeholder="Pega aquí el cuerpo completo del correo sospechoso…"
+          required
+        >{{ request.form.get('contenido', '') }}</textarea>
+      </div>
+
+      <button type="submit" class="btn-analizar">Analizar con IA</button>
+    </form>
+
+    {% if resultado %}
+    <div class="bloque-resultado">
+      <h3>Resultado del análisis</h3>
+      <pre class="resultado-texto">{{ resultado }}</pre>
+      {% if ruta_pdf %}
+      <p class="etiqueta-pdf"><strong>Reporte PDF generado:</strong> {{ ruta_pdf }}</p>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="bloque-error">
+      <h3>Error al procesar</h3>
+      <p>{{ error }}</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="seccion-autores" id="seccion-autores">
+  <div class="etiqueta">Equipo del proyecto</div>
+  <h2>Autores</h2>
+  <p class="subtitulo-seccion centrado">Proyecto desarrollado como trabajo integral de investigación y aplicación tecnológica.</p>
+
+  <div class="cuadricula-autores">
+    <div class="tarjeta-autor">
+      <div class="avatar-autor">GT</div>
+      <h3>Gabriel Toaquiza</h3>
+      <div class="rol">Estudiante de Negocios Digitales</div>
+      <p>Sexto Semestre</p>
+      <div class="institucion-autor">Universidad Politécnica Salesiana - Quito</div>
+    </div>
+
+    <div class="tarjeta-autor">
+      <div class="avatar-autor">JP</div>
+      <h3>Juan Pacheco</h3>
+      <div class="rol">Estudiante de Negocios Digitales</div>
+      <p>Sexto Semestre</p>
+      <div class="institucion-autor">Universidad Politécnica Salesiana - Quito</div>
+    </div>
+
+    <div class="tarjeta-autor">
+      <div class="avatar-autor">AN</div>
+      <h3>Angelo Navarrete</h3>
+      <div class="rol">Estudiante de Negocios Digitales</div>
+      <p>Sexto Semestre</p>
+      <div class="institucion-autor">Universidad Politécnica Salesiana - Quito</div>
+    </div>
+
+    <div class="tarjeta-autor tarjeta-docente">
+      <div class="avatar-autor avatar-docente">JR</div>
+      <h3>Ing. Julio Ricardo Proaño Orellana</h3>
+      <div class="rol">Docente Tutor</div>
+      <p>Director académico del proyecto.</p>
+      <div class="institucion-autor">Universidad Politécnica Salesiana - Docente Titular</div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion-etica" id="seccion-etica">
+  <div class="contenido-etica">
+    <div class="etiqueta etiqueta-oscura">Aviso de uso ético</div>
+    <h2>Compromiso con el uso responsable</h2>
+    <p class="subtitulo-seccion subtitulo-claro">
+      PhishGuard IA es una herramienta de defensa. Su diseño, implementación y uso deben
+      enmarcarse estrictamente dentro de principios éticos, legales y de respeto a la privacidad.
+    </p>
+
+    <div class="reglas-etica">
+      <div class="regla-etica">
+        <h4>Uso exclusivamente defensivo</h4>
+        <p>Este sistema fue creado para proteger a las organizaciones y sus empleados contra ataques de phishing. Queda estrictamente prohibido su uso para generar, distribuir o probar campañas de phishing, ingeniería social maliciosa o cualquier actividad ofensiva.</p>
+      </div>
+
+      <div class="regla-etica">
+        <h4>Privacidad y tratamiento de datos</h4>
+        <p>El análisis de correos electrónicos debe realizarse bajo consentimiento informado, políticas corporativas claras y cumplimiento de regulaciones de protección de datos aplicables.</p>
+      </div>
+
+      <div class="regla-etica">
+        <h4>Transparencia algorítmica</h4>
+        <p>Cada decisión del sistema viene acompañada de una explicación comprensible. Los usuarios tienen derecho a entender por qué un correo fue bloqueado y a solicitar revisión humana de la decisión.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>
+    <strong>PhishGuard IA</strong> · Sistema Experto Antiphishing ·
+    Universidad Politécnica Salesiana, Quito, Ecuador · 2026
+  </p>
+  <p class="margen-superior">
+    Proyecto académico desarrollado por estudiantes de Negocios Digitales ·
+    <a href="#seccion-etica">Aviso de uso ético</a>
+  </p>
+</footer>
+
+</body>
 </html>
