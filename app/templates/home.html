@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Sistema Experto Antiphishing</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="">
+    </head>
+    <body>
+        <h2>Análisis de Correo Sospechoso</h2>
+        <form action="/home" method="post">
+            <label for="remitente">Remitente:</label><br>
+            <input type="text" id="remitente" name="remitente" required><br><br>
+
+            <label for="asunto">Asunto:</label><br>
+            <input type="text" id="asunto" name="asunto" required><br><br>
+
+            <label for="contenido">Contenido del correo:</label><br>
+            <textarea id="contenido" name="contenido" rows="8" cols="60" required></textarea><br><br>
+
+            <input type="submit" value="Analizar">
+        </form>
+
+        {% if resultado %}
+        <hr>
+        <h3>Resultado del Análisis</h3>
+        <pre>{{ resultado }}</pre>
+        <p><strong>Reporte PDF generado:</strong> {{ ruta_pdf }}</p>
+        {% endif %}
+
+        {% if error %}
+        <hr>
+        <h3>Error</h3>
+        <p style="color:red;">{{ error }}</p>
+        {% endif %}
+    </body>
+</html>

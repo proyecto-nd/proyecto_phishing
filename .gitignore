@@ -1,0 +1,13 @@
+# Variables de entorno (API keys - NO subir)
+.env
+
+# Cache de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Reportes generados (son archivos de salida, no código)
+GoogleGeminiPython/reportes_evaluacion/
+
+# Base de conocimiento PDF (archivo grande, opcional)
+# GoogleGeminiPython/Base_Conocimiento_Phishing.pdf

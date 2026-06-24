@@ -1,0 +1,17 @@
+Asunto: URGENTE: Desactivación inminente de su cuenta corporativa
+De: Soporte Técnico admin@seguridad-alertas-web.com
+Para: empleado@empresa.com
+
+Cuerpo del correo:
+Estimado usuario,
+
+Hemos detectado múltiples intentos de acceso fallidos a su cuenta de correo corporativo desde una dirección IP no reconocida. Por protocolos de seguridad, su cuenta será suspendida temporalmente en un plazo de 15 minutos a partir de la recepción de este mensaje.
+
+Para evitar el bloqueo de sus servicios y la pérdida de correos entrantes, es obligatorio que valide su identidad de inmediato en nuestro portal seguro:
+
+http://portal-validacion-segura.com/auth/login?user=empleado
+
+Tenga en cuenta que si no completa este proceso, deberá contactar a la mesa de ayuda de TI físicamente y su acceso remoto quedará revocado.
+
+Atentamente,
+Departamento de Seguridad y TI corporativa
